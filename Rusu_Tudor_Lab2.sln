@@ -1,0 +1,16 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Rusu_Tudor_Lab2", "Rusu_Tudor_Lab2.csproj", "{73AAA7F3-DB21-4259-8FED-BD6736D863E0}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{73AAA7F3-DB21-4259-8FED-BD6736D863E0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{73AAA7F3-DB21-4259-8FED-BD6736D863E0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{73AAA7F3-DB21-4259-8FED-BD6736D863E0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{73AAA7F3-DB21-4259-8FED-BD6736D863E0}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
