@@ -9,9 +9,9 @@ namespace Rusu_Tudor_Lab2.Pages.Books
 {
     public class DetailsModel : PageModel
     {
-        private readonly Rusu_Tudor_Lab2Context _context;
+        private readonly Rusu_Tudor_Lab2.Data.Rusu_Tudor_Lab2Context _context;
 
-        public DetailsModel(Rusu_Tudor_Lab2Context context)
+        public DetailsModel(Rusu_Tudor_Lab2.Data.Rusu_Tudor_Lab2Context context)
         {
             _context = context;
         }
@@ -28,6 +28,8 @@ namespace Rusu_Tudor_Lab2.Pages.Books
             Book = await _context.Book
                 .Include(b => b.Author)
                 .Include(b => b.Publisher)
+                .Include(b => b.BookCategories) // Linia adăugată
+                .ThenInclude(b => b.Category) // Linia adăugată
                 .FirstOrDefaultAsync(m => m.ID == id);
 
             if (Book == null)

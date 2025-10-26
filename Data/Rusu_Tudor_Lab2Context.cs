@@ -11,7 +11,9 @@ namespace Rusu_Tudor_Lab2.Data
         }
 
         public DbSet<Book> Book { get; set; } = default!;
-        public DbSet<Publisher> Publisher { get; set; } // SINGULAR
-        public DbSet<Author> Author { get; set; }      // SINGULAR
+        public DbSet<Publisher> Publisher { get; set; }
+        public DbSet<Author> Author { get; set; }
+        public DbSet<Category> Category { get; set; } 
+        public DbSet<BookCategory> BookCategory { get; set; }
     }
 }

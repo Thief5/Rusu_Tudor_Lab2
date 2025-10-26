@@ -1,29 +1,47 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using Rusu_Tudor_Lab2.Data;
 using Rusu_Tudor_Lab2.Models;
-using System.Collections.Generic;
-using System.Threading.Tasks;
 
 namespace Rusu_Tudor_Lab2.Pages.Books
 {
     public class IndexModel : PageModel
     {
-        private readonly Rusu_Tudor_Lab2Context _context;
+        private readonly Rusu_Tudor_Lab2.Data.Rusu_Tudor_Lab2Context _context;
 
-        public IndexModel(Rusu_Tudor_Lab2Context context)
+        public IndexModel(Rusu_Tudor_Lab2.Data.Rusu_Tudor_Lab2Context context)
         {
             _context = context;
         }
 
-        public IList<Book> Book { get;set; } = default!;
+        public IList<Book> Book { get; set; }
+        public BookData BookD { get; set; }
+        public int BookID { get; set; }
+        public int CategoryID { get; set; }
 
-        public async Task OnGetAsync()
+        public async Task OnGetAsync(int? id, int? categoryID)
         {
-            Book = await _context.Book
+            BookD = new BookData();
+
+            BookD.Books = await _context.Book
+                .Include(b => b.Author) // Am adăugat Author (din Lab 2)
                 .Include(b => b.Publisher)
-                .Include(b => b.Author) // Asigură-te că linia asta e aici
+                .Include(b => b.BookCategories)
+                .ThenInclude(b => b.Category)
+                .AsNoTracking()
+                .OrderBy(b => b.Title)
                 .ToListAsync();
+
+            if (id != null)
+            {
+                BookID = id.Value;
+                Book book = BookD.Books
+                    .Where(i => i.ID == id.Value).Single();
+                BookD.Categories = book.BookCategories.Select(s => s.Category);
+            }
         }
     }
 }
