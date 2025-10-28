@@ -4,17 +4,35 @@
     ViewData["Title"] = "Books";
 }
 <h1>Index</h1>
+
 <p>
     <a asp-page="Create">Create New</a>
 </p>
+
+<!-- Formularul de căutare -->
+<form asp-page="./Index" method="get">
+    <div class="form-actions no-color">
+        <p>
+            Find by Book Title / Author Name:
+            <input type="text" name="SearchString" value="@Model.CurrentFilter" />
+            <input type="submit" value="Search" class="btn btn-primary" /> |
+            <a asp-page="./Index">Back to full List</a>
+        </p>
+    </div>
+</form>
+
 <table class="table">
     <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.BookD.Books.FirstOrDefault().Title)
+                <a asp-page="./Index" asp-route-sortOrder="@Model.TitleSort" asp-route-currentFilter="@Model.CurrentFilter">
+                    @Html.DisplayNameFor(model => model.BookD.Books.FirstOrDefault().Title)
+                </a>
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.BookD.Books.FirstOrDefault().Author)
+                <a asp-page="./Index" asp-route-sortOrder="@Model.AuthorSort" asp-route-currentFilter="@Model.CurrentFilter">
+                    @Html.DisplayNameFor(model => model.BookD.Books.FirstOrDefault().Author)
+                </a>
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.BookD.Books.FirstOrDefault().Price)
@@ -44,8 +62,7 @@
                     @Html.DisplayFor(modelItem => item.Title)
                 </td>
                 <td>
-                    @Html.DisplayFor(modelItem => item.Author.LastName)
-                    @Html.DisplayFor(modelItem => item.Author.FirstName)
+                    @Html.DisplayFor(modelItem => item.Author.FullName)
                 </td>
                 <td>
                     @Html.DisplayFor(modelItem => item.Price)

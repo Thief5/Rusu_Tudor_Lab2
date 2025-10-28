@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -21,19 +22,60 @@ namespace Rusu_Tudor_Lab2.Pages.Books
         public BookData BookD { get; set; }
         public int BookID { get; set; }
         public int CategoryID { get; set; }
+        
+        public string TitleSort { get; set; }
+        public string AuthorSort { get; set; }
+        
+        public string CurrentFilter { get; set; }
 
-        public async Task OnGetAsync(int? id, int? categoryID)
+        public async Task OnGetAsync(int? id, int? categoryID, string sortOrder, string searchString)
         {
             BookD = new BookData();
 
-            BookD.Books = await _context.Book
-                .Include(b => b.Author) // Am adăugat Author (din Lab 2)
+            TitleSort = String.IsNullOrEmpty(sortOrder) ? "title_desc" : "";
+            AuthorSort = sortOrder == "author" ? "author_desc" : "author";
+            
+            CurrentFilter = searchString;
+
+            var booksIQ = _context.Book
+                .Include(b => b.Author)
                 .Include(b => b.Publisher)
                 .Include(b => b.BookCategories)
                 .ThenInclude(b => b.Category)
-                .AsNoTracking()
-                .OrderBy(b => b.Title)
-                .ToListAsync();
+                .AsNoTracking();
+
+            // =================================================================
+            // AICI ESTE CORECȚIA FINALĂ:
+            // Forțăm căutarea să fie case-insensitive folosind .ToUpper()
+            // =================================================================
+            if (!String.IsNullOrEmpty(searchString))
+            {
+                string searchStringUpper = searchString.ToUpper(); // Convertim termenul de căutare o singură dată
+                
+                booksIQ = booksIQ.Where(s => 
+                    s.Title.ToUpper().Contains(searchStringUpper) || 
+                    s.Author.FirstName.ToUpper().Contains(searchStringUpper) ||
+                    s.Author.LastName.ToUpper().Contains(searchStringUpper));
+            }
+
+            // Aplicăm sortarea
+            switch (sortOrder)
+            {
+                case "title_desc":
+                    booksIQ = booksIQ.OrderByDescending(s => s.Title);
+                    break;
+                case "author_desc":
+                    booksIQ = booksIQ.OrderByDescending(s => s.Author.FullName);
+                    break;
+                case "author":
+                    booksIQ = booksIQ.OrderBy(s => s.Author.FullName);
+                    break;
+                default:
+                    booksIQ = booksIQ.OrderBy(s => s.Title);
+                    break;
+            }
+            
+            BookD.Books = await booksIQ.ToListAsync();
 
             if (id != null)
             {
