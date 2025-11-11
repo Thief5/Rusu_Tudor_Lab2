@@ -1,32 +1,1 @@
-using Microsoft.EntityFrameworkCore;
-using Rusu_Tudor_Lab2.Data; // Acest namespace a fost creat de scaffolding
-
-var builder = WebApplication.CreateBuilder(args);
-
-// Adaugă această linie pentru a configura baza de date
-builder.Services.AddDbContext<Rusu_Tudor_Lab2Context>(options =>
-    options.UseSqlite(builder.Configuration.GetConnectionString("Rusu_Tudor_Lab2Context")));
-
-// Add services to the container.
-builder.Services.AddRazorPages();
-
-var app = builder.Build();
-
-// Configure the HTTP request pipeline.
-if (!app.Environment.IsDevelopment())
-{
-    app.UseExceptionHandler("/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
-    app.UseHsts();
-}
-
-app.UseHttpsRedirection();
-app.UseStaticFiles();
-
-app.UseRouting();
-
-app.UseAuthorization();
-
-app.MapRazorPages();
-
-app.Run();
+using Microsoft.AspNetCore.Identity;using Microsoft.EntityFrameworkCore;using Rusu_Tudor_Lab2.Data;using Rusu_Tudor_Lab2.Areas.Identity.Data; // <-- LINIA NOUĂ ADĂUGATĂvar builder = WebApplication.CreateBuilder(args);// Configurarea bazei de date a aplicației (Lab 2, 3, 4)builder.Services.AddDbContext<Rusu_Tudor_Lab2Context>(options =>    options.UseSqlite(builder.Configuration.GetConnectionString("Rusu_Tudor_Lab2Context")));// Pasul 16: Configurare Identity// Aici folosim tot Rusu_Tudor_Lab2Context ca connection string, // pentru ca AMBELE seturi de tabele (App și Identity) să fie în același fișier .dbbuilder.Services.AddDbContext<LibraryIdentityContext>(options =>    options.UseSqlite(builder.Configuration.GetConnectionString("Rusu_Tudor_Lab2Context")));// Adaugă serviciile Identitybuilder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)    .AddEntityFrameworkStores<LibraryIdentityContext>();// Adaugă serviciile pentru Razor Pagesbuilder.Services.AddRazorPages();var app = builder.Build();// Configure the HTTP request pipeline.if (!app.Environment.IsDevelopment()){    app.UseExceptionHandler("/Error");    app.UseHsts();}app.UseHttpsRedirection();app.UseStaticFiles();app.UseRouting();// Adaugă Authentication și Authorizationapp.UseAuthentication();;app.UseAuthorization();app.MapRazorPages();app.Run();

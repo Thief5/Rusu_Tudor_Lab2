@@ -15,5 +15,9 @@ namespace Rusu_Tudor_Lab2.Data
         public DbSet<Author> Author { get; set; }
         public DbSet<Category> Category { get; set; } 
         public DbSet<BookCategory> BookCategory { get; set; }
+        
+        // Linii noi adăugate pentru Lab 5
+        public DbSet<Member> Member { get; set; } 
+        public DbSet<Borrowing> Borrowing { get; set; }
     }
 }
